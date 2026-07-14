@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Era - ยุคสมัยแห่งปัญญาประดิษฐ์ในปัจจุบัน</title>
+    <!-- Google Fonts: Prompt & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        aiDark: '#0B0F19',
+                        aiNavy: '#111827',
+                        aiBlue: '#3B82F6',
+                        aiPurple: '#8B5CF6',
+                        aiTeal: '#06B6D4',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom glow effect and scrollbar animations */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B82F6;
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        .border-glow:hover {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            border-color: #8B5CF6;
+        }
+        .active-dot::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background-color: #3B82F6;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-aiDark text-gray-100 font-sans selection:bg-aiBlue selection:text-white overflow-x-hidden">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 w-full z-50 bg-aiDark/80 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center space-x-2 cursor-pointer" onclick="scrollToTop()">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-aiBlue to-aiPurple flex items-center justify-center shadow-lg shadow-aiBlue/20">
+                        <i class="fa-solid fa-brain text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold bg-gradient-to-r from-white via-blue-200 to-aiTeal bg-clip-text text-transparent">AI TODAY</span>
+                </div>
+
+                <!-- Desktop Navigation Menu -->
+                <div class="hidden md:flex space-x-1">
+                    <a href="#hero" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/50 transition-all duration-200">หน้าแรก</a>
+                    <a href="#tech" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/50 transition-all duration-200">เทคโนโลยีเด่น</a>
+                    <a href="#impact" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/50 transition-all duration-200">ผลกระทบ</a>
+                    <a href="#playground" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/50 transition-all duration-200">แชทบอทจำลอง</a>
+                    <a href="#quiz" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/50 transition-all duration-200">ทดสอบคุณ</a>
+                    <a href="#glossary" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/50 transition-all duration-200">คำศัพท์ AI</a>
+                    <a href="#creator" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/50 transition-all duration-200">ผู้จัดทำ</a>
+                </div>
+
+                <!-- Action Button -->
+                <div class="hidden md:block">
+                    <a href="#playground" class="bg-gradient-to-r from-aiBlue to-aiPurple hover:from-aiBlue hover:to-aiBlue text-white font-medium px-4 py-2 rounded-lg text-sm shadow-md shadow-aiPurple/20 hover:shadow-aiBlue/30 transition-all duration-200 flex items-center space-x-1">
+                        <span>ลองเล่นระบบจำลอง</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none transition-all">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dynamic Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-aiDark border-b border-gray-800 transition-all">
+            <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3">
+                <a href="#hero" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">หน้าแรก</a>
+                <a href="#tech" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">เทคโนโลยีเด่น</a>
+                <a href="#impact" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">ผลกระทบ</a>
+                <a href="#playground" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">แชทบอทจำลอง</a>
+                <a href="#quiz" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">ทดสอบคุณ</a>
+                <a href="#glossary" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">คำศัพท์ AI</a>
+                <a href="#creator" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">ผู้จัดทำ</a>
+                <div class="pt-2">
+                    <a href="#playground" class="w-full text-center block bg-gradient-to-r from-aiBlue to-aiPurple text-white px-4 py-2.5 rounded-lg text-sm font-semibold">ลองเล่นระบบจำลอง</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="relative pt-32 pb-24 md:py-40 flex items-center justify-center overflow-hidden min-h-screen">
+        <!-- Interactive background grid & particles -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.12),transparent_70%)] pointer-events-none"></div>
+        <div class="absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(circle_at_top_right,rgba(139,92,246,0.1),transparent_50%)] pointer-events-none"></div>
+        
+        <!-- Animated Tech Grid background pattern -->
+        <div class="absolute inset-0 bg-[linear-gradient(rgba(18,24,38,0.3)_1.5px,transparent_1.5px),linear-gradient(90deg,rgba(18,24,38,0.3)_1.5px,transparent_1.5px)] bg-[size:4rem_4rem] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <!-- Badge -->
+            <div class="inline-flex items-center space-x-2 bg-gradient-to-r from-aiBlue/10 to-aiPurple/10 border border-aiBlue/30 rounded-full px-4 py-1.5 mb-6 animate-pulse">
+                <span class="w-2 h-2 rounded-full bg-aiTeal"></span>
+                <span class="text-xs sm:text-sm font-medium text-aiTeal uppercase tracking-widest">อัปเดตเทรนด์ AI ยุคปี 2026</span>
+            </div>
+
+            <!-- Heading -->
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-8">
+                <span class="block text-white leading-tight">ยุคสมัยแห่งการปฏิวัติ</span>
+                <span class="block bg-gradient-to-r from-aiBlue via-aiTeal to-aiPurple bg-clip-text text-transparent text-glow mt-2">
+                    ด้วยปัญญาประดิษฐ์ AI
+                </span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="max-w-3xl mx-auto text-base sm:text-lg lg:text-xl text-gray-400 mb-10 leading-relaxed">
+                จากเดิมที่ AI เคยเป็นเพียงระบบถาม-ตอบ ปัจจุบัน AI ก้าวข้ามสู่การเป็น <strong class="text-white">AI Agents</strong> และระบบ <strong class="text-white">Multimodal</strong> ที่มีประสาทสัมผัสซับซ้อน คล้ายมนุษย์ มาร่วมสำรวจมิติการทำงาน ผลกระทบ และเทคโนโลยีที่เปลี่ยนแปลงชีวิตเราไปตลอดกาล
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#tech" class="w-full sm:w-auto bg-gradient-to-r from-aiBlue to-aiTeal text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-aiBlue/25 hover:shadow-aiBlue/40 transition-all duration-300 transform hover:-translate-y-1 text-center">
+                    <i class="fa-solid fa-rocket mr-2"></i>เริ่มต้นสำรวจเนื้อหา
+                </a>
+                <a href="#playground" class="w-full sm:w-auto border border-gray-700 bg-gray-900/50 hover:bg-gray-800 text-gray-200 font-medium px-8 py-4 rounded-xl hover:text-white hover:border-gray-500 transition-all duration-300 transform hover:-translate-y-1 text-center">
+                    <i class="fa-solid fa-terminal mr-2"></i>ทดลองเล่นแชทบอท
+                </a>
+            </div>
+
+            <!-- Quick stats grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-4xl mx-auto mt-20 pt-8 border-t border-gray-800/50">
+                <div class="p-4 bg-gray-900/30 rounded-xl border border-gray-800/30">
+                    <div class="text-2xl md:text-3xl font-extrabold text-aiTeal">90%+</div>
+                    <div class="text-xs md:text-sm text-gray-400 mt-1">องค์กรใช้งาน AI</div>
+                </div>
+                <div class="p-4 bg-gray-900/30 rounded-xl border border-gray-800/30">
+                    <div class="text-2xl md:text-3xl font-extrabold text-aiBlue">10x</div>
+                    <div class="text-xs md:text-sm text-gray-400 mt-1">เพิ่มประสิทธิภาพการทำงาน</div>
+                </div>
+                <div class="p-4 bg-gray-900/30 rounded-xl border border-gray-800/30">
+                    <div class="text-2xl md:text-3xl font-extrabold text-aiPurple">2026</div>
+                    <div class="text-xs md:text-sm text-gray-400 mt-1">ยุคทอง AI Agents</div>
+                </div>
+                <div class="p-4 bg-gray-900/30 rounded-xl border border-gray-800/30">
+                    <div class="text-2xl md:text-3xl font-extrabold text-white">4.5B+</div>
+                    <div class="text-xs md:text-sm text-gray-400 mt-1">จำนวนผู้เข้าใช้ทั่วโลก</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Core AI Technologies Section -->
+    <section id="tech" class="py-24 bg-gray-900/20 relative border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Title -->
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold tracking-widest text-aiPurple uppercase">Core Technologies</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">เทคโนโลยีปัญญาประดิษฐ์ในปัจจุบัน</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">เจาะลึก 3 ขุมพลังหลักที่กำลังขับเคลื่อนความอัจฉริยะในยุคปัจจุบัน</p>
+            </div>
+
+            <!-- 3 Columns Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Card 1: Multimodal AI -->
+                <div class="bg-gradient-to-b from-gray-900 to-aiDark border border-gray-800 rounded-2xl p-8 hover:border-glow transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-aiBlue/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-eye text-aiBlue text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">มัลติโมดอล AI (Multimodal)</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            AI ไม่ใช่แค่อ่านและเขียนตัวอักษรได้อีกต่อไป แต่ปัจจุบันสามารถเรียนรู้ ประมวลผล และเข้าใจข้อมูลหลากหลายรูปแบบพร้อมกัน ทั้งรูปภาพ เสียงพูด วิดีโอ และโค้ดโปรแกรม ทำให้มนุษย์สื่อสารกับระบบได้อย่างเป็นธรรมชาติที่สุด
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-400 pt-4 border-t border-gray-800/50">
+                        <li><i class="fa-solid fa-circle-check text-aiTeal mr-2"></i>วิเคราะห์ภาพและวิดีโอแบบเรียลไทม์</li>
+                        <li><i class="fa-solid fa-circle-check text-aiTeal mr-2"></i>ฟัง พูดคุย แลกเปลี่ยนความรู้สึกผ่านเสียง</li>
+                        <li><i class="fa-solid fa-circle-check text-aiTeal mr-2"></i>แปลงสคริปต์ไอเดียเป็นวิดีโอ 3D</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: AI Agents & Autonomy -->
+                <div class="bg-gradient-to-b from-gray-900 to-aiDark border border-gray-800 rounded-2xl p-8 hover:border-glow transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gradient-to-l from-aiTeal to-aiBlue text-[10px] font-bold text-black uppercase tracking-widest px-3 py-1 rounded-bl-xl">ยอดนิยม</div>
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-aiTeal/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-robot text-aiTeal text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">ระบบตัวแทนอัจฉริยะ (AI Agents)</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            นี่คือคลื่นลูกใหม่ที่แท้จริง! AI ได้กลายเป็นตัวแทนที่สามารถทำงานแทนคุณได้ตั้งแต่ต้นจนจบ (Autonomous Execution) โดยมีความสามารถในด้านการคิด วางแผนเป้าหมาย แก้ไขปัญหาเฉพาะหน้า และใช้งานเครื่องมือดิจิทัลภายนอกได้อย่างอิสระ
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-400 pt-4 border-t border-gray-800/50">
+                        <li><i class="fa-solid fa-circle-check text-aiTeal mr-2"></i>ทำงานเป็นทีมร่วมกับ AI ตัวอื่น (Multi-Agent)</li>
+                        <li><i class="fa-solid fa-circle-check text-aiTeal mr-2"></i>มีทักษะแก้ปัญหาและตัดสินใจเป็นขั้นเป็นตอน</li>
+                        <li><i class="fa-solid fa-circle-check text-aiTeal mr-2"></i>ทำงานต่อเนื่องแบบอัตโนมัติ 24 ชม.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Advanced Reasoning -->
+                <div class="bg-gradient-to-b from-gray-900 to-aiDark border border-gray-800 rounded-2xl p-8 hover:border-glow transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-aiPurple/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-diagram-project text-aiPurple text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">การให้เหตุผลขั้นสูง (Advanced Reasoning)</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            โมเดล AI ในปัจจุบันสามารถทำกิจกรรมที่ต้องใช้ความคิดเชิงลึก เช่น การคำนวณคณิตศาสตร์ซับซ้อน เขียนโปรแกรม และวิเคราะห์สมมติฐานทางวิทยาศาสตร์ โดยใช้ระบบการคิด "กระตุ้นทีละสเต็ป" (Chain-of-Thought) เพื่อหาคำตอบที่แม่นยำที่สุด
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-400 pt-4 border-t border-gray-800/50">
+                        <li><i class="fa-solid fa-circle-check text-aiTeal mr-2"></i>ความแม่นยำในด้านตรรกะและโค้ดดิง</li>
+                        <li><i class="fa-solid fa-circle-check text-aiTeal mr-2"></i>การสร้างแนวทางการวิจัยที่มีประสิทธิภาพ</li>
+                        <li><i class="fa-solid fa-circle-check text-aiTeal mr-2"></i>แก้ความผิดพลาด (Debug) ได้ด้วยตัวเอง</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Evolution & Current Landscape Timeline -->
+    <section class="py-24 bg-aiDark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold tracking-widest text-aiBlue uppercase">Evolution Journey</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">ประวัติศาสตร์ความเร็วแสงของ AI</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">ก้าวกระโดดครั้งประวัติศาสตร์ของเทคโนโลยีที่พัฒนาเร็วกว่าอดีตหลายร้อยเท่า</p>
+            </div>
+
+            <!-- Timeline Content -->
+            <div class="relative border-l-2 border-gray-800 max-w-4xl mx-auto pl-6 sm:pl-8 space-y-12">
+                <!-- Epoch 1 -->
+                <div class="relative group">
+                    <div class="absolute -left-10 sm:-left-12 top-1.5 w-6 h-6 rounded-full bg-aiNavy border-2 border-aiBlue flex items-center justify-center">
+                        <span class="w-2 h-2 rounded-full bg-aiBlue"></span>
+                    </div>
+                    <div class="bg-gray-900/40 border border-gray-800/80 rounded-xl p-6 hover:bg-gray-900/60 transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-aiBlue bg-aiBlue/10 px-2.5 py-0.5 rounded-full">ค.ศ. 2020 - 2022</span>
+                            <span class="text-xs text-gray-400"><i class="fa-solid fa-calendar mr-1"></i>ยุคตื่นรู้</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">กำเนิด Generative AI ยุคใหม่</h3>
+                        <p class="text-sm text-gray-400">
+                            การเปิดตัว GPT-3 และการปฏิวัติการคุยกับบอทด้วยสถาปัตยกรรม Transformer ทำให้คนทั่วไปและภาคอุตสาหกรรมตื่นตัว รวมถึงการสร้างสรรค์ศิลปะจากคำสั่งตัวอักษร (Text-to-Image) เช่น Midjourney และ DALL-E
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Epoch 2 -->
+                <div class="relative group">
+                    <div class="absolute -left-10 sm:-left-12 top-1.5 w-6 h-6 rounded-full bg-aiNavy border-2 border-aiTeal flex items-center justify-center">
+                        <span class="w-2 h-2 rounded-full bg-aiTeal"></span>
+                    </div>
+                    <div class="bg-gray-900/40 border border-gray-800/80 rounded-xl p-6 hover:bg-gray-900/60 transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-aiTeal bg-aiTeal/10 px-2.5 py-0.5 rounded-full">ค.ศ. 2023 - 2024</span>
+                            <span class="text-xs text-gray-400"><i class="fa-solid fa-calendar mr-1"></i>สงครามแพลตฟอร์ม</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">ศึกชิงบัลลังก์ LLMs ทั่วทุกมุมโลก</h3>
+                        <p class="text-sm text-gray-400">
+                            บริษัทยักษ์ใหญ่ด้านเทคโนโลยีต่างเปิดตัวโมเดลของตนเองอย่างเชือดเฉือน มีการรวม AI เข้ากับระบบปฏิบัติการ ค้นพบเทคโนโลยี RAG (Retrieval-Augmented Generation) และการประมวลผลข้อมูลเอกสารยาวนับล้านคำ
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Epoch 3 -->
+                <div class="relative group">
+                    <div class="absolute -left-10 sm:-left-12 top-1.5 w-6 h-6 rounded-full bg-aiNavy border-2 border-aiPurple flex items-center justify-center">
+                        <span class="w-2 h-2 rounded-full bg-aiPurple"></span>
+                    </div>
+                    <div class="bg-gray-900/40 border border-gray-800/80 rounded-xl p-6 hover:bg-gray-900/60 transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-aiPurple bg-aiPurple/10 px-2.5 py-0.5 rounded-full">ค.ศ. 2025 - ปัจจุบัน (2026)</span>
+                            <span class="text-xs text-gray-400"><i class="fa-solid fa-calendar mr-1"></i>ยุคแห่ง Agentic</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">ก้าวข้ามสู่ระบบคิดวิเคราะห์และ AI ทำงานทดแทนแบบครบวงจร</h3>
+                        <p class="text-sm text-gray-400">
+                            การทำงานที่มีความสลับซับซ้อนสูง AI แตกย่อยตัวเองออกเป็นระบบการทำงานภายในแบบอัตโนมัติ การใช้พลังงานที่คุ้มค่าขึ้นผ่าน Edge AI และการใช้งานหุ่นยนต์รูปทรงมนุษย์ (Humanoid Robots) ที่ควบคุมโดยสมองกล AI
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Impacts & Sector Statistics Section -->
+    <section id="impact" class="py-24 bg-gray-900/10 border-t border-b border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left: Text content and issues -->
+                <div>
+                    <span class="text-xs font-bold tracking-widest text-aiBlue uppercase">Societal & Industrial Impact</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 leading-snug">ผลกระทบของ AI ต่อชีวิตและสังคม</h2>
+                    <p class="text-gray-400 mt-4 leading-relaxed">
+                        การรุกคืบเข้ามาของ AI ส่งผลกระทบเป็นวงกว้าง มีทั้งคุณประโยชน์มหาศาลและการท้าทายครั้งสำคัญของมนุษยชาติที่เราจำเป็นต้องทำความเข้าใจและเร่งปรับตัวตั้งแต่วันนี้
+                    </p>
+
+                    <div class="space-y-6 mt-8">
+                        <!-- Impact 1 -->
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-lg bg-aiBlue/10 flex items-center justify-center flex-shrink-0 text-aiBlue">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-semibold text-white">ตลาดแรงงานและการปรับทักษะ (Reskilling)</h4>
+                                <p class="text-sm text-gray-400 mt-1">
+                                    งานที่อาศัยขั้นตอนเดิมซ้ำๆ ทยอยถูกแทนที่ ในขณะที่ต้องการกำลังคนที่มีทักษะควบคุมและประสานการทำงานร่วมกับ AI (AI-fluent Workers)
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Impact 2 -->
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-lg bg-aiPurple/10 flex items-center justify-center flex-shrink-0 text-aiPurple">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-semibold text-white">ความมั่นคงและความถูกต้องปลอดภัยเชิงข้อมูล</h4>
+                                <p class="text-sm text-gray-400 mt-1">
+                                    ความเสี่ยงเกี่ยวกับ Deepfakes และข่าวปลอมที่เนียนตาขึ้น ส่งผลต่อความเชื่อมั่นสาธารณะ จำเป็นต้องมีกฎหมายและการตรวจสอบยืนยันที่มีความเข้มข้นสูง
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Impact 3 -->
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-lg bg-aiTeal/10 flex items-center justify-center flex-shrink-0 text-aiTeal">
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-semibold text-white">สิ่งแวดล้อมและพละกำลังงาน</h4>
+                                <p class="text-sm text-gray-400 mt-1">
+                                    การประมวลผลโมเดล AI ขนาดใหญ่จำเป็นต้องใช้พลังงานและทรัพยากรระบายความร้อนจำนวนมาก นำไปสู่การพัฒนาสถาปัตยกรรมชิปที่ลดการปล่อยคาร์บอน
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Visual Stats Representation -->
+                <div class="bg-gray-900/40 border border-gray-800 rounded-2xl p-6 sm:p-8 relative">
+                    <h3 class="text-lg font-bold text-white mb-6 flex items-center space-x-2">
+                        <i class="fa-solid fa-chart-pie text-aiBlue"></i>
+                        <span>อัตราส่วนอุตสาหกรรมที่มีการใช้ AI สูงที่สุด</span>
+                    </h3>
+
+                    <!-- Visual Graph Bar 1 -->
+                    <div class="mb-5">
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-gray-300">กลุ่มการเงินและการลงทุน (Finance)</span>
+                            <span class="text-aiBlue">84%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+                            <div class="bg-gradient-to-r from-aiBlue to-aiTeal h-full rounded-full transition-all duration-1000" style="width: 84%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Graph Bar 2 -->
+                    <div class="mb-5">
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-gray-300">การตลาดและความคิดสร้างสรรค์ (Marketing & Creative)</span>
+                            <span class="text-aiTeal">79%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+                            <div class="bg-gradient-to-r from-aiTeal to-emerald-400 h-full rounded-full" style="width: 79%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Graph Bar 3 -->
+                    <div class="mb-5">
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-gray-300">เทคโนโลยีและซอฟต์แวร์พัฒนา (Tech & Dev)</span>
+                            <span class="text-aiPurple">76%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+                            <div class="bg-gradient-to-r from-aiPurple to-fuchsia-500 h-full rounded-full" style="width: 76%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Graph Bar 4 -->
+                    <div class="mb-5">
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-gray-300">การแพทย์และสุขภาพชีวภาพ (Healthcare)</span>
+                            <span class="text-yellow-500">62%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+                            <div class="bg-gradient-to-r from-yellow-500 to-amber-400 h-full rounded-full" style="width: 62%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Graph Bar 5 -->
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-gray-300">การผลิตและซัพพลายเชน (Manufacturing)</span>
+                            <span class="text-rose-500">55%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+                            <div class="bg-gradient-to-r from-rose-500 to-orange-400 h-full rounded-full" style="width: 55%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-center text-xs text-gray-500">
+                        *ข้อมูลอ้างอิงจากบทวิเคราะห์การรับเทคโนโลยีมาใช้ในกลุ่มอุตสาหกรรมปี 2026
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive AI Sandbox / Playground -->
+    <section id="playground" class="py-24 bg-aiDark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold tracking-widest text-aiTeal uppercase">Interactive Sandbox</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">สัมผัสประสบการณ์เรียนรู้ด้วย AI Sandbox</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">ลองทดสอบกดปุ่มคำสั่งด้านล่าง เพื่อจำลองกลไกการคิดและสตรีมคำตอบของ AI ในเชิงลึกด้วยตัวคุณเอง</p>
+            </div>
+
+            <!-- Chat Console Design -->
+            <div class="max-w-4xl mx-auto bg-gray-900/60 border border-gray-800 rounded-2xl overflow-hidden shadow-2xl">
+                <!-- Bar top -->
+                <div class="bg-gray-950 px-4 py-3 border-b border-gray-800/80 flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                        <span class="text-xs text-gray-400 font-mono ml-2">SIMULATED_LLM_v4.5</span>
+                    </div>
+                    <div class="text-xs text-gray-400 flex items-center space-x-2">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded bg-aiBlue/10 text-aiBlue text-[10px] font-bold">ACTIVE</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 min-h-[400px]">
+                    <!-- Preset Prompts Sidebar -->
+                    <div class="bg-gray-950/40 p-4 border-b md:border-b-0 md:border-r border-gray-800 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-gray-400 block mb-3 uppercase tracking-wider">เลือก Prompt ตัวอย่าง</span>
+                            <div class="space-y-2">
+                                <button onclick="selectPreset('explain')" class="preset-btn w-full text-left p-2.5 rounded-lg text-xs bg-gray-800/50 hover:bg-gray-800 border border-gray-700/50 text-gray-200 hover:text-white transition-all flex items-center space-x-2">
+                                    <i class="fa-solid fa-graduation-cap text-aiTeal"></i>
+                                    <span class="truncate">อธิบาย AI Agent ภาษาคนทั่วไป</span>
+                                </button>
+                                <button onclick="selectPreset('future')" class="preset-btn w-full text-left p-2.5 rounded-lg text-xs bg-gray-800/50 hover:bg-gray-800 border border-gray-700/50 text-gray-200 hover:text-white transition-all flex items-center space-x-2">
+                                    <i class="fa-solid fa-code text-aiPurple"></i>
+                                    <span class="truncate">ความแตกต่างของ AI ยุคอดีต vs ปัจจุบัน</span>
+                                </button>
+                                <button onclick="selectPreset('ethics')" class="preset-btn w-full text-left p-2.5 rounded-lg text-xs bg-gray-800/50 hover:bg-gray-800 border border-gray-700/50 text-gray-200 hover:text-white transition-all flex items-center space-x-2">
+                                    <i class="fa-solid fa-triangle-exclamation text-yellow-500"></i>
+                                    <span class="truncate">ความกังวลจริยธรรมของ AI มีไรบ้าง</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-gray-800 mt-4 md:mt-0">
+                            <span class="text-xs text-gray-500 block leading-relaxed">
+                                <i class="fa-solid fa-info-circle mr-1"></i>ระบบจะวิเคราะห์คีย์เวิร์ด และสร้างระบบจำลองการทำงานเหมือนกับ Generative Chatbot ยุคปัจจุบัน
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Chat Screen Area -->
+                    <div class="md:col-span-2 p-6 flex flex-col justify-between bg-gradient-to-b from-transparent to-gray-950/20">
+                        <!-- Messages container -->
+                        <div id="chat-messages" class="space-y-4 max-h-[320px] overflow-y-auto mb-4">
+                            <!-- Bot Welcome Message -->
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-lg bg-aiBlue flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-robot text-white text-xs"></i>
+                                </div>
+                                <div class="bg-gray-800 rounded-2xl rounded-tl-none p-3.5 max-w-[85%] text-sm text-gray-200">
+                                    สวัสดีครับ! ยินดีต้อนรับสู่ระบบจำลองปัญญาประดิษฐ์ คุณสามารถเลือกพิมพ์ข้อความเองหรือคลิกจากหัวข้อแนะนำฝั่งซ้ายเพื่อลองสังเกตการสร้างความรู้ของผมได้เลยครับ
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Typing visual indicator -->
+                        <div id="typing-indicator" class="hidden flex items-center space-x-2 text-xs text-gray-500 mb-2">
+                            <i class="fa-solid fa-circle-notch animate-spin text-aiTeal"></i>
+                            <span id="typing-status-text">กำลังประมวลผลข้อมูลและจำลองลอจิกถอดความคิด...</span>
+                        </div>
+
+                        <!-- Chat Input Block -->
+                        <div class="relative mt-2">
+                            <input id="chat-input" type="text" placeholder="พิมพ์สิ่งที่คุณต้องการศึกษาเกี่ยวกับ AI ยุคนี้..." class="w-full bg-gray-950 border border-gray-800 focus:border-aiBlue focus:ring-1 focus:ring-aiBlue rounded-xl pl-4 pr-12 py-3.5 text-sm text-white placeholder-gray-500 outline-none transition-all">
+                            <button onclick="submitCustomChat()" class="absolute right-2 top-2 w-10 h-10 rounded-lg bg-gradient-to-r from-aiBlue to-aiPurple hover:opacity-90 flex items-center justify-center text-white transition-opacity">
+                                <i class="fa-solid fa-paper-plane text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Future Preparedness Quiz -->
+    <section id="quiz" class="py-24 bg-gray-900/10 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold tracking-widest text-aiPurple uppercase">Self-Evaluation Quiz</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">คุณมีความพร้อมแค่ไหนในยุคสมัย AI?</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">ทำแบบประเมินด่วน 4 ข้อ เพื่อเช็คระดับความเข้าใจและการปรับใช้ปัญญาประดิษฐ์ในสายอาชีพและการใช้ชีวิต</p>
+            </div>
+
+            <!-- Quiz Container -->
+            <div class="max-w-2xl mx-auto bg-gradient-to-b from-gray-900 to-aiDark border border-gray-800 rounded-2xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                <!-- Decorative border glow -->
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-aiBlue via-aiTeal to-aiPurple"></div>
+
+                <!-- Quiz Progress Bar -->
+                <div class="flex items-center justify-between text-xs text-gray-500 mb-6">
+                    <span id="quiz-progress-label">ข้อ 1 จาก 4</span>
+                    <div class="w-32 bg-gray-800 rounded-full h-1.5 overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-aiTeal h-full rounded-full transition-all" style="width: 25%"></div>
+                    </div>
+                </div>
+
+                <!-- Active Question Box -->
+                <div id="quiz-question-box">
+                    <h3 id="quiz-question-text" class="text-lg sm:text-xl font-bold text-white mb-6">
+                        1. คุณใช้เครื่องมือจำพวก Generative AI (เช่น ChatGPT, Gemini, Claude) เข้ามาช่วยในชีวิตประจำวันหรือการทำงานบ่อยแค่ไหน?
+                    </h3>
+                    
+                    <div class="space-y-3" id="quiz-options-container">
+                        <!-- Option A -->
+                        <button onclick="selectOption(3)" class="option-btn w-full text-left p-4 rounded-xl bg-gray-800/40 hover:bg-gray-800/80 border border-gray-700/60 hover:border-aiBlue text-sm text-gray-300 hover:text-white transition-all flex justify-between items-center group">
+                            <span>ก. ใช้เกือบทุกวันเพื่อทุ่นแรง ค้นคว้าหาไอเดีย หรือเขียนโปรแกรม</span>
+                            <i class="fa-solid fa-chevron-right text-xs opacity-0 group-hover:opacity-100 text-aiBlue transition-opacity"></i>
+                        </button>
+                        <!-- Option B -->
+                        <button onclick="selectOption(2)" class="option-btn w-full text-left p-4 rounded-xl bg-gray-800/40 hover:bg-gray-800/80 border border-gray-700/60 hover:border-aiBlue text-sm text-gray-300 hover:text-white transition-all flex justify-between items-center group">
+                            <span>ข. ใช้งานนานๆ ครั้ง เวลานึกทางแก้ปัญหาไม่ออกหรือต้องการบทสรุปด่วน</span>
+                            <i class="fa-solid fa-chevron-right text-xs opacity-0 group-hover:opacity-100 text-aiBlue transition-opacity"></i>
+                        </button>
+                        <!-- Option C -->
+                        <button onclick="selectOption(1)" class="option-btn w-full text-left p-4 rounded-xl bg-gray-800/40 hover:bg-gray-800/80 border border-gray-700/60 hover:border-aiBlue text-sm text-gray-300 hover:text-white transition-all flex justify-between items-center group">
+                            <span>ค. เคยลองเล่นผ่านๆ หรือไม่เคยใช้เลย เพราะรู้สึกไม่จำเป็นต่อชีวิตตนเอง</span>
+                            <i class="fa-solid fa-chevron-right text-xs opacity-0 group-hover:opacity-100 text-aiBlue transition-opacity"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result Box (Hidden initially) -->
+                <div id="quiz-result-box" class="hidden text-center py-6">
+                    <div class="w-16 h-16 rounded-full bg-aiTeal/10 text-aiTeal flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-award text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">สรุปความพร้อมของคุณในยุค AI</h3>
+                    <p id="quiz-score-text" class="text-lg text-aiTeal font-semibold mb-4">คะแนนการปรับตัวของคุณ: สูงมาก</p>
+                    <p id="quiz-analysis-text" class="text-sm text-gray-400 max-w-lg mx-auto leading-relaxed mb-8">
+                        คุณมีความคุ้นเคยกับเทคโนโลยีปัญญาประดิษฐ์อย่างดีเยี่ยม สามารถผสมผสาน AI เพื่อการทุ่นแรงในระบบปฏิบัติงานส่วนบุคคลและพัฒนาประสิทธิภาพการสร้างไอเดียได้อย่างไร้รอยต่อ แนะนำให้ศึกษาในแง่ของระบบทำงานย่อยแบบ Agentic และโมเดลลึกซึ้งเพิ่มเติม!
+                    </p>
+                    <button onclick="resetQuiz()" class="bg-gradient-to-r from-aiBlue to-aiPurple text-white text-sm font-semibold px-6 py-3 rounded-lg hover:shadow-lg hover:shadow-aiBlue/20 transition-all">
+                        <i class="fa-solid fa-rotate-left mr-2"></i>ทำแบบประเมินใหม่อีกครั้ง
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dictionary / Glossary of Key AI Terms -->
+    <section id="glossary" class="py-24 bg-aiDark border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold tracking-widest text-aiBlue uppercase">Tech Dictionary</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">คลังศัพท์และเทคโนโลยี AI ที่ห้ามพลาด</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">ไขปริศนาคีย์เวิร์ดวงการไอที เพื่อให้คุยกับผู้พัฒนาเทคโนโลยีได้อย่างเข้าใจ</p>
+            </div>
+
+            <!-- Search and Filter Container -->
+            <div class="max-w-xl mx-auto mb-10">
+                <div class="relative">
+                    <input id="glossary-search" type="text" oninput="filterGlossary()" placeholder="ค้นหาชื่อคำศัพท์ เช่น RAG, LLM, Agent..." class="w-full bg-gray-900 border border-gray-800 focus:border-aiBlue focus:ring-1 focus:ring-aiBlue rounded-xl pl-11 pr-4 py-3.5 text-sm text-white placeholder-gray-500 outline-none transition-all">
+                    <i class="fa-solid fa-search absolute left-4 top-4.5 text-gray-500 text-sm"></i>
+                </div>
+            </div>
+
+            <!-- Glossary Grid Cards -->
+            <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="glossary-card bg-gray-900/40 border border-gray-800/80 rounded-xl p-6 hover:border-gray-700 transition-all">
+                    <span class="text-xs font-bold text-aiBlue tracking-wider font-mono">LLM (Large Language Model)</span>
+                    <h3 class="text-base font-bold text-white mt-1 mb-2">โมเดลภาษาขนาดใหญ่</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        สมองกลภาษาหลักที่ถูกฝึกฝนด้วยชุดข้อมูลหนังสือและเว็บไซต์สาธารณะนับพันล้านคำ ทำให้สามารถแต่งประโยค ให้ข้อสรุป เขียนภาษาโปรแกรมมิง และตีความเจตจำนงของคำขอผู้ใช้ได้อย่างแม่นยำ
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glossary-card bg-gray-900/40 border border-gray-800/80 rounded-xl p-6 hover:border-gray-700 transition-all">
+                    <span class="text-xs font-bold text-aiTeal tracking-wider font-mono">RAG (Retrieval-Augmented Generation)</span>
+                    <h3 class="text-base font-bold text-white mt-1 mb-2">ระบบค้นเอกสารเสริมการสร้างประโยค</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        วิธีการเพิ่มประสิทธิภาพของ AI ในองค์กร โดยช่วยให้ AI สามารถเชื่อมค้นกับไฟล์ PDF, ฐานข้อมูลภายใน ได้ทันทีขณะประมวลผล เพื่อป้อนข้อมูลจริงล่าสุดและแก้ปัญหาหลอนอ้างอิงข้อมูลลอยๆ (Hallucination)
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glossary-card bg-gray-900/40 border border-gray-800/80 rounded-xl p-6 hover:border-gray-700 transition-all">
+                    <span class="text-xs font-bold text-aiPurple tracking-wider font-mono">Prompt Engineering</span>
+                    <h3 class="text-base font-bold text-white mt-1 mb-2">วิศวกรรมการป้อนคำสั่ง</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        ศิลปะและกระบวนการออกแบบข้อความ หรือคำสั่งป้อนเข้า (Prompts) เพื่อให้โมเดลภาษาตอบรับได้อย่างคมคาย ถูกระเบียบกาลเทศะ และเกิดประสิทธิภาพความถูกต้องในผลลัพธ์สูงที่สุดตามเป้าประสงค์
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glossary-card bg-gray-900/40 border border-gray-800/80 rounded-xl p-6 hover:border-gray-700 transition-all">
+                    <span class="text-xs font-bold text-aiBlue tracking-wider font-mono">Reinforcement Learning (RLHF)</span>
+                    <h3 class="text-base font-bold text-white mt-1 mb-2">การฝึกด้วยเสียงสะท้อนป้อนกลับมนุษย์</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        การปรับสอนจริยธรรมและการสื่อสารของโมเดลผ่านผู้ประเมินที่เป็นมนุษย์ เพื่อชี้แนะว่าแบบไหนตอบได้ดีและไม่เป็นภัยอันตราย ทำให้ AI มีลักษณะประพฤติที่ดีและสุภาพขึ้นอย่างต่อเนื่อง
+                    </p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="glossary-card bg-gray-900/40 border border-gray-800/80 rounded-xl p-6 hover:border-gray-700 transition-all">
+                    <span class="text-xs font-bold text-aiTeal tracking-wider font-mono">AI Bias</span>
+                    <h3 class="text-base font-bold text-white mt-1 mb-2">อคติจากการป้อนปัญญาประดิษฐ์</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        ผลลัพธ์การคัดกรองหรือประเมินค่าที่ผิดพลาดเชิงจริยธรรม/สังคม เนื่องจากข้อมูลที่นำมาสอนมีความไม่สมดุล บิดเบือน หรือมีทัศนคติเอนเอียงทางประวัติศาสตร์ มนุษย์จึงต้องตรวจสอบอยู่เสมอ
+                    </p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="glossary-card bg-gray-900/40 border border-gray-800/80 rounded-xl p-6 hover:border-gray-700 transition-all">
+                    <span class="text-xs font-bold text-aiPurple tracking-wider font-mono">Neural Networks</span>
+                    <h3 class="text-base font-bold text-white mt-1 mb-2">โครงข่ายประสาทเทียม</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        โครงสร้างสถาปัตยกรรมคณิตศาสตร์ของคอมพิวเตอร์ที่จำลองและถอดแบบมาจากเซลล์ประสาทในหัวสมองของคน มีหน้าที่เชื่อมสัญญาณน้ำหนัก เพื่อถอดรหัสหารูปแบบในปริมาณข้อมูลดิบขนาดใหญ่
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Fallback text when search empty -->
+            <div id="glossary-empty" class="hidden text-center py-10 text-gray-500 text-sm">
+                <i class="fa-solid fa-magnifying-glass-minus text-2xl block mb-2"></i>
+                ไม่พบคำศัพท์ AI ที่คุณระบุ กรุณาลองใช้คำค้นหาอื่น เช่น RAG, LLM, Agent...
+            </div>
+        </div>
+    </section>
+
+    <!-- Creator Profile Section -->
+    <section id="creator" class="py-20 bg-gray-900/10 border-t border-gray-900 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(139,92,246,0.05),transparent_50%)] pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-gradient-to-b from-gray-900 to-aiDark border border-gray-800 rounded-2xl p-8 sm:p-10 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center gap-8 border-glow transition-all duration-300">
+                <div class="absolute top-0 right-0 bg-gradient-to-l from-aiPurple to-aiBlue text-[10px] font-bold text-white uppercase tracking-widest px-4 py-1.5 rounded-bl-xl">Developer</div>
+                
+                <!-- Avatar Image Container with direct Drive embedding & fallback -->
+                <div class="relative flex-shrink-0">
+                    <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-tr from-aiBlue via-aiTeal to-aiPurple shadow-lg shadow-aiBlue/20">
+                        <img id="creator-img" 
+                             src="https://lh3.googleusercontent.com/d/1-jXull9fAgpuSGcKUAAiAkCCyX-SY3gr" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/180x180/111827/3b82f6?text=MF'" 
+                             alt="มูฮัมหมัดไฟซู วอฮะ" 
+                             class="w-full h-full object-cover rounded-full bg-aiNavy" />
+                    </div>
+                    <div class="absolute bottom-1 right-1 bg-emerald-500 w-4 h-4 rounded-full border-2 border-aiDark animate-pulse" title="Online"></div>
+                </div>
+
+                <!-- Profile Details -->
+                <div class="text-center md:text-left space-y-4">
+                    <span class="text-xs font-bold tracking-widest text-aiTeal uppercase"><i class="fa-solid fa-code mr-1.5"></i>ผู้จัดทำโครงงานเว็บไซต์</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">มูฮัมหมัดไฟซู วอฮะ</h3>
+                    
+                    <div class="flex flex-wrap justify-center md:justify-start gap-2">
+                        <span class="inline-flex items-center space-x-1.5 bg-aiBlue/10 border border-aiBlue/20 rounded-lg px-3 py-1">
+                            <i class="fa-solid fa-id-card text-aiBlue text-xs"></i>
+                            <span class="text-xs sm:text-sm font-mono text-gray-300">รหัสนักศึกษา: 674295034</span>
+                        </span>
+                        <span class="inline-flex items-center space-x-1.5 bg-aiPurple/10 border border-aiPurple/20 rounded-lg px-3 py-1">
+                            <i class="fa-solid fa-graduation-cap text-aiPurple text-xs"></i>
+                            <span class="text-xs sm:text-sm font-mono text-gray-300">สาขา: เทคโนโลยีสารสนเทศ</span>
+                        </span>
+                    </div>
+
+                    <p class="text-sm text-gray-400 leading-relaxed max-w-xl">
+                        มุ่งมั่นศึกษา ค้นคว้า และพัฒนาเทคโนโลยีสารสนเทศเพื่อประยุกต์ใช้ประโยชน์จากปัญญาประดิษฐ์ (AI) ในยุคปัจจุบัน เพื่อนำมาต่อยอดการสร้างสรรค์นวัตกรรมดิจิทัลที่เป็นประโยชน์ต่อสังคมและก้าวทันยุคสมัยแห่งอนาคต
+                    </p>
+                    
+                    <!-- Contacts & Links -->
+                    <div class="flex justify-center md:justify-start items-center space-x-4 pt-2 border-t border-gray-800/60">
+                        <a href="https://drive.google.com/file/d/1-jXull9fAgpuSGcKUAAiAkCCyX-SY3gr/view?usp=sharing" target="_blank" class="text-xs text-gray-400 hover:text-aiBlue transition-colors flex items-center space-x-1.5">
+                            <i class="fa-brands fa-google-drive"></i>
+                            <span>ดูรูปต้นฉบับใน Drive</span>
+                        </a>
+                        <span class="text-gray-700">|</span>
+                        <span class="text-xs text-gray-400 flex items-center space-x-1.5">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>ติดต่อผู้ดูแลระบบ</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-950 border-t border-gray-900 py-16 text-gray-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Branding column -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center space-x-2 cursor-pointer" onclick="scrollToTop()">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-aiBlue to-aiPurple flex items-center justify-center">
+                            <i class="fa-solid fa-brain text-white text-sm"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white">AI TODAY</span>
+                    </div>
+                    <p class="text-xs leading-relaxed max-w-sm">
+                        เว็บไซต์การเรียนรู้เชิงสร้างสรรค์ นำเสนอแนวทางข้อมูล การจำลองกลไก Generative AI และแนวความคิดเชิงลึกเกี่ยวกับการปรับเปลี่ยนตนเองในศตวรรษแห่งการปฏิวัติอุตสาหกรรมปัญญาประดิษฐ์
+                    </p>
+                    <!-- Social icons -->
+                    <div class="flex space-x-4 pt-2">
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-twitter text-lg"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-facebook text-lg"></i></a>
+                    </div>
+                </div>
+
+                <!-- Fast menus -->
+                <div>
+                    <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-4">สำรวจเนื้อหา</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="#hero" class="hover:text-white transition-colors">หน้าแรก</a></li>
+                        <li><a href="#tech" class="hover:text-white transition-colors">สามเทคโนโลยีหลัก</a></li>
+                        <li><a href="#impact" class="hover:text-white transition-colors">ผลกระทบในสังคม</a></li>
+                        <li><a href="#playground" class="hover:text-white transition-colors">ระบบจำลอง Sandbox</a></li>
+                        <li><a href="#quiz" class="hover:text-white transition-colors">ประเมินความพร้อมคุณ</a></li>
+                        <li><a href="#glossary" class="hover:text-white transition-colors">รวมศัพท์และนิยาม</a></li>
+                        <li><a href="#creator" class="hover:text-white transition-colors">ผู้จัดทำโครงงาน</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter / disclaimer -->
+                <div>
+                    <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-4">เรียนรู้สม่ำเสมอ</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-4">
+                        ร่วมก้าวทันความทันสมัยของวงการสารสนเทศ และความรู้รอบตัวเกี่ยวกับปัญญาประดิษฐ์เพื่ออนาคตของคุณ
+                    </p>
+                    <div class="flex">
+                        <input type="email" placeholder="อีเมลของคุณ..." class="bg-gray-900 border border-gray-800 text-xs text-white rounded-l-lg px-3 py-2 outline-none w-full focus:border-aiBlue">
+                        <button onclick="subscribeEmail()" class="bg-aiBlue hover:bg-aiBlue/90 text-white font-semibold px-4 rounded-r-lg text-xs transition-all">
+                            ตกลง
+                        </button>
+                    </div>
+                    <div id="sub-msg" class="hidden text-[10px] text-aiTeal mt-2">
+                        <i class="fa-solid fa-circle-check mr-1"></i>ลงทะเบียนจำลองเรียบร้อยแล้ว!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Horizontal line and Copyright -->
+            <div class="border-t border-gray-900/60 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2026 AI Today Inc. สงวนลิขสิทธิ์ข้อมูลและการจำลองเชิงการศึกษานี้ตามจริยธรรมสากล</p>
+                <div class="flex space-x-6 mt-4 sm:mt-0">
+                    <a href="#" class="hover:text-white transition-all">นโยบายความเป็นส่วนตัว</a>
+                    <a href="#" class="hover:text-white transition-all">ข้อตกลงและเงื่อนไข</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dynamic Site Core JavaScript -->
+    <script>
+        // --- Navigation Logic ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.className = 'fa-solid fa-xmark text-xl';
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-xl';
+            }
+        });
+
+        // Close mobile menu on click of links
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-xl';
+            });
+        });
+
+        // Smooth scroll to top when logo clicked
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+
+        // --- Sandbox Playground Simulate Logic ---
+        const PRESETS = {
+            explain: {
+                prompt: "อธิบายแนวความคิด 'AI Agent' ให้ฟังเข้าใจง่ายๆ สำหรับทุกคนหน่อย",
+                thinking: "กำลังวางตรรกะและประมวลผลคำอธิบายที่เปรียบเปรยเหมือนชีวิตจริง...",
+                responses: [
+                    "หากเปรียบเทียบ ChatGPT หรือบอทในอดีตเป็น 'เครื่องถ่ายเอกสาร' ที่ต้องยืนสั่งกระดาษทีละแผ่น...",
+                    "<b>AI Agent จะเปลี่ยนเป็น 'ผู้ช่วยธุรการส่วนตัว' ทันทีครับ!</b>",
+                    "กล่าวคือ คุณไม่ต้องป้อนคำสั่งแบบ Step-by-Step แต่แค่บอกเป้าหมายปลายทางว่า <i>'ช่วยจองตั๋วท่องเที่ยวให้ราคาถูกที่สุดพร้อมตารางกิจกรรม'</i>",
+                    "ตัว AI Agent จะสามารถวางแผน แบ่งงาน ย่อยวิเคราะห์ข้อมูล และทำการเชื่อมประสานงานกับแอปพลิเคชันสายการบิน เช็คอากาศ ทำสรุปใส่ปฏิทินให้คุณเสร็จสมบูรณ์โดยที่คุณไม่ต้องคลิกแอปพลิเคชันใดๆ เลยในระหว่างนั้น!"
+                ]
+            },
+            future: {
+                prompt: "วิเคราะห์ความต่างระหว่าง AI ยุคอดีตกับ AI ในปัจจุบัน มีด้านใดบ้าาง?",
+                thinking: "กำลังประมวลผลข้อมูลเปรียบเทียบในรูปแบบตารางและความตื่นตัวของโมเดล...",
+                responses: [
+                    "นี่คือสาระสำคัญของการเปลี่ยนแปลงครับ:",
+                    "1. <b>การวิเคราะห์ข้อมูล:</b> AI อดีตมองหาความสัมพันธ์ในตัวแปรแบบจำกัด (เช่น ยอดขายสถิติ) ปัจจุบันสามารถรับรู้ภาพและถอดบริบทอารมณ์ในเสียงพูดได้ (Multimodal)",
+                    "2. <b>การคิดต่อยอด:</b> อดีตต้องใช้การปรับตัวของสคริปต์ตายตัวจากมนุษย์ ปัจจุบันมีความสามารถให้เหตุผลเชิงตรรกะของตนเองอย่างลึกซึ้ง (Advanced Chain-of-Thought)",
+                    "3. <b>ความครอบคลุม:</b> อดีตถูกตั้งกฎเพื่อแก้โจทย์เพียงหนึ่งอย่าง ปัจจุบันสามารถเรียนรู้การทำงานแบบ General Purpose ข้ามแพลตฟอร์มได้อย่างไร้รอยต่อ"
+                ]
+            },
+            ethics: {
+                prompt: "มีความกังวลจริยธรรมของ AI ใดบ้างที่ถูกพูดถึงบ่อยที่สุดในสังคม?",
+                thinking: "กำลังวิเคราะห์ข้อท้าทายจริยธรรม กฎหมายสากล และแนวทางความปลอดภัย...",
+                responses: [
+                    "ประเด็นเรื่องจริยธรรมเป็นเรื่องที่มองข้ามไม่ได้เลยครับ โดยหัวข้อที่กังวลสูงสุดได้แก่:",
+                    "1. <b>อคติเชิงความเสมอภาค (AI Bias):</b> AI ได้ข้อมูลสอนที่มีอคติมาพัฒนา ส่งผลให้ตัดสินคุณสมบัติสมัครงานหรืออนุมัติสินเชื่อแบบเลือกปฏิบัติ",
+                    "2. <b>การละเมิดสิทธิทรัพย์สินทางปัญญา (IP Infringement):</b> งานศิลปะ ผลงานวิจัย ตลอดจนนิยายที่ถูกดึงมาใช้ฝึกโมเดลสร้างผลงานเลียนแบบโดยเจ้าของไม่ได้ยินยอม",
+                    "3. <b>การเข้ามาทดแทนความปลอดภัยด้านจิตวิทยาแรงงาน:</b> พนักงานระดับเริ่มต้น (Entry Level) อาจมีความยากลำบากขึ้นในการหางาน หากภาคเอกชนนำ AI มาทำแทนทั้งหมด"
+                ]
+            }
+        };
+
+        const chatMessages = document.getElementById('chat-messages');
+        const typingIndicator = document.getElementById('typing-indicator');
+        const chatInput = document.getElementById('chat-input');
+
+        function appendMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex items-start space-x-3 ${isUser ? 'justify-end' : ''}`;
+
+            if (isUser) {
+                messageDiv.innerHTML = `
+                    <div class="bg-gradient-to-r from-aiBlue to-aiPurple text-white rounded-2xl rounded-tr-none p-3.5 max-w-[85%] text-sm">
+                        ${text}
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="w-8 h-8 rounded-lg bg-aiBlue flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-robot text-white text-xs"></i>
+                    </div>
+                    <div class="bg-gray-800 rounded-2xl rounded-tl-none p-3.5 max-w-[85%] text-sm text-gray-200">
+                        ${text}
+                    </div>
+                `;
+            }
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function selectPreset(key) {
+            const preset = PRESETS[key];
+            if (!preset) return;
+
+            // Clear visual button focus and style active
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('border-aiBlue', 'bg-gray-850'));
+            
+            appendMessage(preset.prompt, true);
+            simulateTypingAndResponse(preset);
+        }
+
+        function simulateTypingAndResponse(presetData) {
+            typingIndicator.classList.remove('hidden');
+            document.getElementById('typing-status-text').innerText = presetData.thinking;
+
+            let chunkIdx = 0;
+            const textChunks = presetData.responses;
+
+            function sendNextChunk() {
+                if (chunkIdx < textChunks.length) {
+                    appendMessage(textChunks[chunkIdx]);
+                    chunkIdx++;
+                    // Delay between streaming response parts to feel human-like
+                    setTimeout(sendNextChunk, 1500);
+                } else {
+                    typingIndicator.classList.add('hidden');
+                }
+            }
+
+            // Initial thinking time simulator
+            setTimeout(sendNextChunk, 1800);
+        }
+
+        function submitCustomChat() {
+            const query = chatInput.value.trim();
+            if (!query) return;
+
+            appendMessage(query, true);
+            chatInput.value = '';
+
+            // Mock reasoning based on custom search keywords
+            let responseData = {
+                prompt: query,
+                thinking: "กำลังดึงข้อมูลบริบทประเมินคำศัพท์ของคุณ...",
+                responses: [
+                    "ผมได้รับข้อความคำถามเกี่ยวกับ '" + query + "' ของคุณแล้ว!",
+                    "นี่คือข้อมูลตอบรับเบื้องต้น: จากมุมมองทางเทคโนโลยี AI การปรับใช้องค์ความรู้นี้ช่วยเพิ่มประสิทธิภาพให้กับการทำงานส่วนบุคคลได้ดีเยี่ยมครับ คุณสามารถนำทักษะ Prompting มาร่วมต่อยอดสิ่งนี้ได้เลย!",
+                    "แนะนำให้ร่วมดูหัวข้อ 'คำศัพท์ AI' ด้านล่างเพิ่มเติมเพื่อทำความเข้าใจคำศัพท์ที่เกี่ยวเนื่องและระบบสถาปัตยกรรมเชิงลึกครับ"
+                ]
+            };
+
+            simulateTypingAndResponse(responseData);
+        }
+
+        // Support Enter Key in Chat Input
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                submitCustomChat();
+            }
+        });
+
+
+        // --- Dynamic Future Quiz Logic ---
+        const QUIZ_QUESTIONS = [
+            {
+                q: "1. คุณใช้เครื่องมือจำพวก Generative AI (เช่น ChatGPT, Gemini, Claude) เข้ามาช่วยในชีวิตประจำวันหรือการทำงานบ่อยแค่ไหน?",
+                opts: [
+                    { t: "ก. ใช้เกือบทุกวันเพื่อทุ่นแรง ค้นคว้าหาไอเดีย หรือเขียนโปรแกรม", score: 3 },
+                    { t: "ข. ใช้งานนานๆ ครั้ง เวลานึกทางแก้ปัญหาไม่ออกหรือต้องการบทสรุปด่วน", score: 2 },
+                    { t: "ค. เคยลองเล่นผ่านๆ หรือไม่เคยใช้เลย เพราะรู้สึกไม่จำเป็นต่อชีวิตตนเอง", score: 1 }
+                ]
+            },
+            {
+                q: "2. เมื่อมีหัวข้อข่าวสารเกี่ยวกับเทคโนโลยี AI ใหม่ๆ หรือการอัปเดตโมเดล คุณมีความรู้สึกอย่างไร?",
+                opts: [
+                    { t: "ก. เข้าไปอ่านรายละเอียดทันที ลองประยุกต์และมองหาโอกาสใหม่ๆ", score: 3 },
+                    { t: "ข. ทราบข่าวบ้างแต่ไม่ได้ศึกษาละเอียด ถ้าหากไม่มีการบังคับใช้งาน", score: 2 },
+                    { t: "ค. รู้สึกหวาดกลัว กังวล หรือละเลยไม่ให้ความใส่ใจต่อข่าวเหล่านั้น", score: 1 }
+                ]
+            },
+            {
+                q: "3. หากบริษัทหรือโรงเรียนของคุณมีการเปิดตัวซอฟต์แวร์ AI เพื่อช่วยทำงานโดยมีคู่มือแนะนำ คุณจะปฏิบัติอย่างไร?",
+                opts: [
+                    { t: "ก. ยินดีที่จะทดลองนำมาใช้ทันที และหาจุดเด่นจุดบกพร่องเพื่อปรับแต่งการประยุกต์", score: 3 },
+                    { t: "ข. รอให้คนอื่นใช้นำร่องไปก่อน หากเสียงตอบรับดีถึงจะเริ่มเรียนรู้วิธีการทำงาน", score: 2 },
+                    { t: "ค. หลีกเลี่ยง หลบเลี่ยง และพยายามทำงานด้วยวิธีดั้งเดิมที่ปลอดภัยและคุ้นเคย", score: 1 }
+                ]
+            },
+            {
+                q: "4. คุณมีความเข้าใจความรู้เกี่ยวกับเทคนิค 'Prompt Engineering' หรือความเสี่ยงเรื่อง 'AI Bias / Hallucination' ในระดับใด?",
+                opts: [
+                    { t: "ก. ทราบดีและรู้วิธีระบุรายละเอียดให้ตอบถูกต้อง พร้อมตรวจสอบที่มาข่าวเสมอ", score: 3 },
+                    { t: "ข. เคยได้ยินคำนี้ผ่านตา แต่อาจยังป้อนคำสั่งแบบสั้นๆ หรือเชื่อผลลัพธ์ของ AI โดยไม่ได้เช็คเช็คซ้ำ", score: 2 },
+                    { t: "ค. ไม่เคยเรียนรู้ความหมายของศัพท์เหล่านี้ และไม่ทราบว่า AI มีสิทธิบอกข้อมูลผิดๆ ได้", score: 1 }
+                ]
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let totalScore = 0;
+
+        function loadQuizQuestion() {
+            if (currentQuestionIdx < QUIZ_QUESTIONS.length) {
+                const qData = QUIZ_QUESTIONS[currentQuestionIdx];
+                
+                // Update Progress UI
+                const progressPercent = ((currentQuestionIdx + 1) / QUIZ_QUESTIONS.length) * 100;
+                document.getElementById('quiz-progress-label').innerText = `ข้อ ${currentQuestionIdx + 1} จาก ${QUIZ_QUESTIONS.length}`;
+                document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+                // Update text
+                document.getElementById('quiz-question-text').innerText = qData.q;
+
+                // Update options
+                const optionsContainer = document.getElementById('quiz-options-container');
+                optionsContainer.innerHTML = '';
+
+                qData.opts.forEach((o) => {
+                    const btn = document.createElement('button');
+                    btn.className = "option-btn w-full text-left p-4 rounded-xl bg-gray-800/40 hover:bg-gray-800/80 border border-gray-700/60 hover:border-aiBlue text-sm text-gray-300 hover:text-white transition-all flex justify-between items-center group";
+                    btn.onclick = () => selectOption(o.score);
+                    btn.innerHTML = `
+                        <span>${o.t}</span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-0 group-hover:opacity-100 text-aiBlue transition-opacity"></i>
+                    `;
+                    optionsContainer.appendChild(btn);
+                });
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function selectOption(score) {
+            totalScore += score;
+            currentQuestionIdx++;
+            loadQuizQuestion();
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-question-box').classList.add('hidden');
+            document.getElementById('quiz-result-box').classList.remove('hidden');
+
+            const scoreText = document.getElementById('quiz-score-text');
+            const analysisText = document.getElementById('quiz-analysis-text');
+
+            if (totalScore >= 10) {
+                scoreText.innerText = `คะแนนความพร้อมของคุณ: ยอดเยี่ยม (${totalScore}/12 คะแนน)`;
+                scoreText.className = "text-lg text-emerald-400 font-semibold mb-4";
+                analysisText.innerText = "คุณคือ 'AI Innovator' ของแท้! คุณเปิดรับเทคโนโลยีใหม่และผสมผสานการใช้ประโยชน์ได้คล่องแคล่ว มีวิธีคิดด้านการประยุกต์และพร้อมก้าวสู่สายงานอนาคตแบบไร้ขีดจำกัด แนะนำให้ศึกษาเทรนด์การสร้างทีมงาน Multi-Agent ร่วมด้วยครับ!";
+            } else if (totalScore >= 7) {
+                scoreText.innerText = `คะแนนความพร้อมของคุณ: ปานกลาง มีทักษะพร้อมพัฒนา (${totalScore}/12 คะแนน)`;
+                scoreText.className = "text-lg text-aiBlue font-semibold mb-4";
+                analysisText.innerText = "คุณมีความเปิดกว้างในการใช้งานคอมพิวเตอร์และปัญญาประดิษฐ์ในระดับที่เหมาะสม แต่ยังสามารถปรับเปลี่ยนนิสัยการใช้ประโยชน์ได้เจ๋งขึ้นอีกเยอะ! แนะนำให้ลองใช้ AI เป็นเครื่องมือตั้งต้นระดมความคิด (Brainstorming) และช่วยเขียนบันทึกร่างจดหมายดูครับ";
+            } else {
+                scoreText.innerText = `คะแนนความพร้อมของคุณ: ต้องรีบปรับตัวด่วน (${totalScore}/12 คะแนน)`;
+                scoreText.className = "text-lg text-rose-500 font-semibold mb-4";
+                analysisText.innerText = "คุณอาจยังกังวลใจหรือคุ้นเคยกับเทคโนโลยีแบบเก่าซึ่งไม่ใช่เรื่องผิด แต่ในอนาคตอันใกล้ความรู้ด้าน AI ขั้นพื้นฐานจะกลายเป็นปัจจัยที่ทุกออฟฟิศมองหา ลองเริ่มต้นด้วยการคุยกับบอทจำลอง Sandbox บนเว็บนี้ของเราเพื่อทำความเข้าใจลอจิกทีละนิดได้เลย!";
+            }
+        }
+
+        function resetQuiz() {
+            currentQuestionIdx = 0;
+            totalScore = 0;
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-question-box').classList.remove('hidden');
+            loadQuizQuestion();
+        }
+
+
+        // --- Glossary Live Search Logic ---
+        function filterGlossary() {
+            const input = document.getElementById('glossary-search').value.toLowerCase();
+            const cards = document.querySelectorAll('.glossary-card');
+            let visibleCount = 0;
+
+            cards.forEach((card) => {
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                const subtitle = card.querySelector('span').innerText.toLowerCase();
+                const desc = card.querySelector('p').innerText.toLowerCase();
+
+                if (title.includes(input) || subtitle.includes(input) || desc.includes(input)) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            const emptyMsg = document.getElementById('glossary-empty');
+            if (visibleCount === 0) {
+                emptyMsg.classList.remove('hidden');
+            } else {
+                emptyMsg.classList.add('hidden');
+            }
+        }
+
+        // --- Simulated Newsletter Subscriber ---
+        function subscribeEmail() {
+            document.getElementById('sub-msg').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('sub-msg').classList.add('hidden');
+            }, 3000);
+        }
+
+        // --- Active dot pointer in Navigation (Intersection Observer) ---
+        const sections = document.querySelectorAll("section, header");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((a) => {
+                a.classList.remove("text-white", "bg-gray-800/50", "active-dot", "relative");
+                if (a.getAttribute("href") === `#${current}`) {
+                    a.classList.add("text-white", "bg-gray-800/50", "active-dot", "relative");
+                }
+            });
+        });
+
+        // Initialize quiz
+        window.onload = function() {
+            loadQuizQuestion();
+        }
+    </script>
+</body>
+</html>
